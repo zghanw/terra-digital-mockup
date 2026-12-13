@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en-MY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('js')</script>
+<title>Terra Digital Sdn Bhd · AI &amp; Business Solutions and Consulting in Malaysia</title>
+<meta name="description" content="Terra Digital Sdn Bhd aims to be among the trusted technology partners for growing businesses in Malaysia. Two pillars, AI &amp; Business Solutions and Consulting, delivered with people you will know by name.">
+<meta name="theme-color" content="#FCFCFD">
+<link rel="canonical" href="https://terra-tech.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Terra Digital">
+<meta property="og:title" content="Terra Digital · Reinventing tomorrow, today.">
+<meta property="og:description" content="Technology partners for growing businesses in Malaysia: AI &amp; Business Solutions and Consulting.">
+<!-- ponytail: og:image must be an absolute URL once this is deployed -->
+<meta property="og:image" content="preview-hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/brand/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/brand/favicon-180.png">
+<!-- the brand face, trimmed to the weights the page uses (400 to 800); ponytail: self-host before launch -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Terra Digital Sdn Bhd","url":"https://terra-tech.io/","logo":"https://terra-tech.io/brand/favicon-180.png","email":"consulting@terra-tech.io","telephone":"+60166079908","foundingDate":"2026","areaServed":"MY","address":{"@type":"PostalAddress","streetAddress":"B-12-23a, Tower B, The Scott Garden, Old Klang Road","postalCode":"58100","addressLocality":"Kuala Lumpur","addressCountry":"MY"},"knowsLanguage":["en","ms","zh"]}
+</script>
+<style>
+/* ---------- tokens: the current site's look, kept; navy #0B1B3D and teal #00A896 ---------- */
+:root{
+  --navy:#0B1B3D; --navy-700:#1A2D57;
+  --teal:#00A896; --teal-ink:#00705F;
+  --ink:#0B1B3D; --ink-2:#3B4558; --ink-3:#5A6478; --ink-4:#C5CEDC;
+  --bg:#FCFCFD; --tint:#E8F3F1; --well:#F2F4F6;
+  --tone-1:#CFEAE4; --tone-2:#E6EAF2;
+  --line:rgba(11,27,61,.1); --line-2:rgba(11,27,61,.22);
+  --r-card:24px; --r-tile:18px;                 /* one shape language: cards, tiles, and pill buttons */
+  --ease:cubic-bezier(.32,.72,0,1);            /* critically damped: settles without bouncing */
+  --font:"Montserrat",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(20px,5vw,48px);
+  --hdr-h:72px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr-h) + 16px);-webkit-text-size-adjust:100%;background:var(--well)}
+body{font:400 1rem/1.6 var(--font);color:var(--ink);background:var(--well);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+[hidden]{display:none!important}   /* cards set display:flex, which would otherwise beat the hidden attribute the filter uses */
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+p{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+:focus-visible{outline:2px solid var(--teal-ink);outline-offset:3px;border-radius:8px}
+.site-ftr :focus-visible{outline-color:var(--teal)}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-64px;z-index:100;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600}
+.skip:focus{top:12px}
+
+/* ---------- type: weight carries hierarchy; tracking tightens as size grows ---------- */
+h1{font-size:clamp(2.75rem,1.45rem + 3.6vw,4.5rem);font-weight:800;line-height:1.04;letter-spacing:-.036em}
+h2{font-size:clamp(2rem,1.55rem + 1.4vw,2.75rem);font-weight:800;line-height:1.08;letter-spacing:-.026em}
+.lead{font-size:clamp(1.0625rem,1rem + .3vw,1.1875rem);line-height:1.6;color:var(--ink-2)}
+
+/* ---------- buttons: all pills, feedback on press ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:.9375rem;line-height:1;white-space:nowrap;cursor:pointer;
+  transition:background-color .2s ease,border-color .2s ease,transform .12s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-700)}
+.btn-teal{background:var(--teal);color:var(--navy)}
+.btn-teal:hover{background:#12B9A6}
+.btn-line{border-color:var(--line-2);background:transparent;color:var(--ink)}
+.btn-line:hover{border-color:var(--ink)}
+.btn-lg{min-height:52px;padding:0 30px;font-size:1rem}
+
+/* ---------- header: sticky, translucent, a hairline only once content passes under it ---------- */
+.site-hdr{position:sticky;top:0;z-index:50;background:rgba(252,252,253,.82);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+  border-bottom:1px solid transparent;transition:border-color .3s ease}
+.site-hdr.scrolled{border-bottom-color:var(--line)}
+.hdr-in{display:flex;align-items:center;gap:36px;height:var(--hdr-h)}
+.logo img{width:168px;height:auto}
+.primary{display:flex;align-items:center;gap:8px;font-size:.9375rem;font-weight:500;color:var(--ink-2)}
+.primary>a,.drop-btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:999px;border:0;background:none;cursor:pointer;transition:background-color .2s,color .2s}
+.primary>a:hover,.drop-btn:hover,.drop-btn[aria-expanded="true"]{background:rgba(11,27,61,.05);color:var(--ink)}
+.drop{position:relative}
+.drop-btn svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.drop-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.drop-panel{position:absolute;left:0;top:calc(100% + 10px);width:320px;padding:8px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:0 24px 48px -24px rgba(11,27,61,.32);
+  transform-origin:24px 0;animation:pop .22s var(--ease)}
+.drop-panel a{display:block;padding:12px 14px;border-radius:14px;transition:background-color .2s}
+.drop-panel a:hover{background:var(--tint)}
+.drop-panel b{display:block;font-weight:700;color:var(--ink)}
+.drop-panel span{display:block;font-size:.8125rem;line-height:1.45;color:var(--ink-3);margin-top:2px}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(-4px)}}
+.hdr-cta{margin-left:auto}
+.menu-btn{display:none;margin-left:auto;height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);background:none;font-weight:600;font-size:.9375rem;cursor:pointer}
+.m-menu{position:absolute;left:0;right:0;top:100%;padding:8px var(--pad) 24px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -32px rgba(11,27,61,.4);animation:pop .22s var(--ease)}
+.m-menu a:not(.btn){display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:1.125rem;font-weight:600}
+.m-menu .btn{width:100%;margin-top:18px}
+
+/* ---------- hero: the five technology tiles now settle in once and lean with the pointer, instead of bobbing forever ---------- */
+.hero{background:linear-gradient(to bottom,var(--bg) 0,var(--bg) calc(100% - 160px),var(--tint) 100%)}
+.hero-in{position:relative;display:grid;place-items:center;min-height:clamp(520px,68vh,620px);padding-block:64px 88px}
+.hero-copy{position:relative;z-index:1;max-width:620px;text-align:center}
+.hero-copy .lead{max-width:30em;margin:22px auto 0}
+.hero-copy .btn{margin-top:34px}
+.tiles{position:absolute;inset:0;list-style:none;padding:0}
+.tile{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%}
+.tile>span{display:flex;align-items:center;justify-content:center;gap:9px;width:148px;height:84px;border-radius:var(--r-tile);background:#fff;border:1px solid var(--line);
+  box-shadow:0 18px 36px -20px rgba(11,27,61,.28);font-weight:600;font-size:1.0625rem;color:var(--ink);transform:translate3d(var(--px,0),var(--py,0),0)}
+.tile img{width:auto}
+.js .tile{opacity:0;scale:.92;animation:settle .9s var(--ease) forwards;animation-delay:calc(var(--n) * 70ms + 120ms)}
+@keyframes settle{to{opacity:1;scale:1}}
+
+/* ---------- what we do: the 18 services, filterable, swipe or drag ---------- */
+.sec{padding-block:clamp(64px,8vw,96px)}
+.tint{background:linear-gradient(to bottom,var(--tint) 0,var(--tint) calc(100% - 160px),var(--well) 100%)}
+.head{max-width:620px}
+.head .lead{margin-top:16px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px}
+.filter{display:flex;flex-wrap:wrap;gap:8px}
+.filter button{height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:.875rem;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .12s var(--ease)}
+.filter button:active{transform:scale(.97)}
+.filter button:hover{border-color:var(--line-2)}
+.filter button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.controls{display:flex;gap:8px}
+.controls button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:var(--bg);cursor:pointer;transition:opacity .2s,border-color .2s,transform .12s var(--ease)}
+.controls button:hover:not(:disabled){border-color:var(--ink)}
+.controls button:active:not(:disabled){transform:scale(.94)}
+.controls button:disabled{opacity:.35;cursor:default}
+.controls svg{width:20px;height:20px}
+.track{display:flex;gap:16px;list-style:none;padding:4px 0 8px;margin-top:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track.dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
+@media (pointer:fine){.track{cursor:grab}}
+.svc{flex:none;width:calc((100% - 32px) / 3);scroll-snap-align:start;display:flex;flex-direction:column;padding:26px 26px 30px;border-radius:var(--r-card);background:#fff;border:1px solid var(--line)}
+.svc[data-tone="1"]{background:var(--tone-1);border-color:transparent}
+.svc[data-tone="2"]{background:var(--tone-2);border-color:transparent}
+.svc.in{animation:fade-in .45s var(--ease) both;animation-delay:calc(var(--n,0) * 40ms)}
+@keyframes fade-in{from{opacity:0;transform:translateY(8px)}}
+.svc-top{display:flex;justify-content:space-between;gap:12px;font-size:.8125rem}
+.svc-num{font-weight:700;color:var(--teal-ink);font-variant-numeric:tabular-nums}
+.svc-group{color:var(--ink-3)}
+.svc-icon{display:block;margin-top:24px;color:var(--teal-ink)}   /* the icon in flow, as on the live site; no tile behind it */
+.svc-icon .ic{width:28px;height:28px}
+.svc h3{margin-top:22px;font-size:1.1875rem;font-weight:700;line-height:1.3;letter-spacing:-.016em}
+.svc p{margin-top:10px;font-size:.9375rem;line-height:1.6;color:var(--ink-2)}
+
+/* ---------- collaborations: all five clients at once, no cycling ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 48px;align-items:end}
+.logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin-top:40px}
+.logos li{display:grid;place-items:center;height:140px;padding:20px;border-radius:var(--r-tile);background:#fff;border:1px solid var(--line);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.logos li:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px rgba(11,27,61,.3)}
+.logos img{width:auto;max-width:100%;object-fit:contain}
+.well-foot{margin-top:32px}
+
+/* ---------- footer: unchanged content, softened into the page with rounded corners ---------- */
+.site-ftr{background:var(--navy);color:#fff;border-radius:clamp(24px,3vw,36px) clamp(24px,3vw,36px) 0 0;padding-block:clamp(56px,7vw,80px) 28px}
+.colophon{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.7fr);gap:40px}
+.colophon .wordmark{width:200px;height:auto}
+address{font-style:normal;margin-top:22px;color:rgba(255,255,255,.78);font-size:.9375rem;line-height:1.7}
+address a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}
+address a:hover{text-decoration-color:#fff}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cols h2{font-size:.8125rem;font-weight:600;letter-spacing:0;color:rgba(255,255,255,.64);line-height:1.4}
+.cols ul{list-style:none;padding:0;margin-top:14px;display:grid;gap:6px}
+.cols a{display:inline-block;padding:4px 0;font-size:.9375rem;color:#fff;transition:color .2s}
+.cols a:hover{color:var(--teal)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);font-size:.8125rem;color:rgba(255,255,255,.7)}
+.legal nav{display:flex;gap:24px}
+.legal a:hover{color:#fff}
+
+/* ---------- reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- smaller screens ---------- */
+@media (max-width:980px){
+  .primary,.hdr-cta{display:none}
+  .menu-btn{display:block}
+  .svc{width:calc((100% - 16px) / 2)}
+  .logos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .colophon{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .logo img{width:150px}
+  .hero-in{min-height:0;padding-block:150px 160px}
+  .tile{left:var(--mx);top:var(--my)}
+  .tile>span{width:96px;height:56px;border-radius:14px;font-size:.875rem;gap:6px}
+  .tile img{scale:.66}
+  .bar{flex-direction:column;align-items:stretch}
+  .filter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad)}   /* one swipeable row of chips */
+  .filter::-webkit-scrollbar{display:none}
+  .filter button{flex:none}
+  .controls{display:none}                     /* swipe on phones */
+  .svc{width:84%}
+  .logos{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}   /* 3 + 2, so no logo is left alone on a row */
+  .logos li{grid-column:span 2;height:96px;padding:14px}
+  .logos li:nth-child(n+4){grid-column:span 3}
+  .logos img{scale:.8}
+  .well-foot .btn{width:100%}
+  .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (pointer:coarse){
+  .cols a,.legal a,address a{padding-block:10px;margin-block:-6px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .tile,.js .reveal,.svc.in,.drop-panel,.m-menu{animation:none;opacity:1;scale:1;transform:none;transition:none}
+  .btn:active,.filter button:active{transform:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  .site-hdr{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (prefers-contrast:more){
+  :root{--ink-2:#26314A;--ink-3:#3A4560;--line:rgba(11,27,61,.3);--line-2:rgba(11,27,61,.5)}
+}
+@media (forced-colors:active){
+  .btn,.filter button,.controls button{border:1px solid ButtonText}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-hdr" data-hdr>
+  <div class="wrap hdr-in">
+    <a class="logo" href="#top" aria-label="Terra Digital Sdn Bhd, home"><img src="../assets/brand/td-wordmark-light.svg" alt="Terra Digital Sdn Bhd" width="585" height="128"></a>
+    <nav class="primary" aria-label="Primary">
+      <div class="drop">
+        <button class="drop-btn" type="button" aria-expanded="false" aria-controls="drop-who">Who we are
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="drop-panel" id="drop-who" hidden>
+          <a href="https://terra-tech.io/the-firm"><b>The Firm</b><span>Technology partners for growing businesses.</span></a>
+          <a href="https://terra-tech.io/our-people"><b>Our People</b><span>The consultants and engineers you will work with.</span></a>
+          <a href="https://terra-tech.io/careers"><b>Careers</b><span>Start your consulting journey with us.</span></a>
+        </div>
+      </div>
+      <a href="https://terra-tech.io/client-stories">Client stories</a>
+    </nav>
+    <a class="btn btn-navy hdr-cta" href="https://terra-tech.io/contact">Let’s connect</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu">Menu</button>
+  </div>
+  <nav class="m-menu" id="m-menu" aria-label="Menu" hidden>
+    <a href="https://terra-tech.io/the-firm">The Firm</a>
+    <a href="https://terra-tech.io/our-people">Our People</a>
+    <a href="https://terra-tech.io/careers">Careers</a>
+    <a href="https://terra-tech.io/client-stories">Client stories</a>
+    <a class="btn btn-navy" href="https://terra-tech.io/contact">Let’s connect</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <!-- ponytail: the five technology logos are hotlinked from terra-tech.io; ship them resized to ~2x their shown size (the AWS file is 960px wide, shown at 68px) -->
+    <ul class="tiles" aria-hidden="true" data-tiles>
+      <li class="tile" style="--x:9%;--y:20%;--mx:16%;--my:7%;--n:0" data-depth="1.2"><span><img src="https://terra-tech.io/img/logos/aws.png" alt="" width="68" height="40" decoding="async"></span></li>
+      <li class="tile" style="--x:90%;--y:16%;--mx:50%;--my:4%;--n:1" data-depth=".8"><span><img src="https://terra-tech.io/img/tech/gemini.svg" alt="" width="24" height="24" decoding="async">Gemini</span></li>
+      <li class="tile" style="--x:68%;--y:92%;--mx:84%;--my:7%;--n:2" data-depth="1.4"><span><img src="https://terra-tech.io/img/logos/akamai.png" alt="" width="99" height="40" decoding="async"></span></li>
+      <li class="tile" style="--x:12%;--y:70%;--mx:30%;--my:94%;--n:3" data-depth="1"><span><img src="https://terra-tech.io/img/tech/claude.svg" alt="" width="24" height="24" decoding="async">Claude</span></li>
+      <li class="tile" style="--x:88%;--y:60%;--mx:70%;--my:94%;--n:4" data-depth=".9"><span><img src="https://terra-tech.io/img/tech/n8n.png" alt="" width="112" height="30" decoding="async"></span></li>
+    </ul>
+    <div class="hero-copy">
+      <h1>Reinventing tomorrow, today.</h1>
+      <p class="lead">Terra Digital aims to be among the trusted technology partners for growing businesses in Malaysia.</p>
+      <a class="btn btn-teal btn-lg" href="https://terra-tech.io/contact">Let’s connect</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint" id="what-we-do">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>What we do</h2>
+      <p class="lead">We focus on two pillars: AI &amp; Business Solutions, building AI and software around your people, and Consulting, giving honest advice on the technology you run.</p>
+    </div>
+    <div class="bar reveal">
+      <div class="filter" role="group" aria-label="Show services from">
+        <button type="button" aria-pressed="true" data-filter="all">All</button>
+        <button type="button" aria-pressed="false" data-filter="ai">AI &amp; Business Solutions</button>
+        <button type="button" aria-pressed="false" data-filter="consulting">Consulting</button>
+      </div>
+      <div class="controls">
+        <button type="button" aria-label="Previous services" data-dir="-1" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+        <button type="button" aria-label="Next services" data-dir="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <p class="sr" aria-live="polite" data-live></p>
+    <ul class="track reveal" tabindex="0" aria-label="Our services" data-track>
+<li class="svc" data-tone="0" data-group="ai"><div class="svc-top"><span class="svc-num" aria-hidden="true">01</span><span class="svc-group">AI &amp; Business Solutions</span></div><span class="svc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic lucide lucide-bot" aria-hidden="true"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg></span><h3>AI Assistants for Staff and Customers</h3><p>Assistants that answer questions from your own documents and systems, in English, Bahasa Malaysia and Mandarin.</p></li>
+<li class="svc" data-tone="1" data-group="ai"><div class="svc-top"><span class="svc-num" aria-hidden="true">02</span><span class="svc-group">AI &amp; Business Solutions</span></div><span class="svc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic lucide lucide-sparkles lucide-stars" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg></span><h3>AI Inside the Apps You Already Use</h3><p>Smart features added to your existing tools: drafting replies, summarising documents, suggesting the next step.</p></li>
+<li class="svc" data-tone="2" data-group="ai"><div class="svc-top"><span class="svc-num" aria-hidden="true">03</span><span class="svc-group">AI &amp; Business Solutions</span></div><span class="svc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic lucide lucide-scan-text" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 8h8"></path><path d="M7 12h10"></path><path d="M7 16h6"></path></svg></span><h3>Reading Documents Automatically</h3><p>Invoices, forms and contracts read by AI, with the data checked and put where it belongs.</p></li>
+<li class="svc" data-tone="0" data-group="ai"><div class="svc-top"><span class="svc-num" aria-hidden="true">04</span><span class="svc-group">AI &amp; Business Solutions</span></div><span class="svc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic lucide lucide-repeat" aria-hidden="true"><path d="m17 2 4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="m7 22-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg></span><h3>Automating Routine Work</h3><p>AI agents that take on the repetitive steps in your workflows and hand you the result for approval.</p></li>
+<li class="svc" data-tone="1" data-group="ai"><div class="svc-top"><span class="svc-num" aria-hidden="true">05</span><span class="svc-group">AI &amp; Business Solutions</span></div><span class="svc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic lucide lucide-trending-up" aria-hidden="true"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg></span><h3>Insights from Your Data</h3><p>Spotting patterns in your sales, operations and service data, explained in plain language.</p></li>
+<li class="svc" data-tone="2" data-group="ai"><div class="svc-top"><span class="svc-num" aria-hidden="true">06</span><span class="svc-group">AI &amp; Business Solutions</span></div><span class="svc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic lucide lucide-cpu" aria-hidden="true"><path d="M12 20v2"></path><path d="M12 2v2"></path><path d="M17 20v2"></path><path d="M17 2v2"></path><path d="M2 12h2"></path><path d="M2 17h2"></path><path d="M2 7h2"></path><path d="M20 12h2"></path><path d="M20 17h2"></path><path d="M20 7h2"></path><path d="M7 20v2"></path><path d="M7 2v2"></path><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="8" y="8" width="8" height="8" rx="1"></rect></svg></span><h3>AI Platforms and Infrastructure</h3><p>The foundations to run AI safely, in the cloud or on your own premises, set up and looked after by us.</p></li>
+<li class="svc" data-tone="0" data-group="ai"><div class="svc-top"><span class="svc-num" aria-hidden="true">07</span><span class="svc-group">AI &amp; Business Solutions</span></div><span class="svc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic lucide lucide-workflow" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg></span><h3>Custom Business Workflows</h3><p>Approvals, requests, forms and reports built around the way your company actually works, instead of bending to off the shelf software.</p></li>
+<li class="svc" data-tone="1" data-group="ai"><div class="svc-top"><span class="svc-num" aria-hidden="true">08</span><span class="svc-group">AI &amp; Business Solutions</span></div><span class="svc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic lucide lucide-app-window" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M14 4v4"></path><path d="M18 4v4"></path><path d="M2 8h20"></path></svg></span><h3>Public Facing Apps and Portals</h3><p>Customer portals, booking and ordering apps, and websites your customers find easy to use and your team finds easy to run.</p></li>
+<li class="svc" data-tone="2" data-group="ai"><div class="svc-top"><span class="svc-num" aria-hidden="true">09</span><span class="svc-group">AI &amp; Business Solutions</span></div><span class="svc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic lucide lucide-smartphone" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg></span><h3>Mobile Apps</h3><p>Apps for your staff in the field or your customers in their pocket, on iOS and Android.</p></li>
+<li class="svc" data-tone="0" data-group="ai"><div class="svc-top"><span class="svc-num" aria-hidden="true">10</span><span class="svc-group">AI &amp; Business Solutions</span></div><span class="svc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic lucide lucide-cable" aria-hidden="true"><path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z"></path><path d="M17 21v-2"></path><path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10"></path><path d="M21 21v-2"></path><path d="M3 5V3"></path><path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z"></path><path d="M7 5V3"></path></svg></span><h3>Connecting Your Systems</h3><p>Making your accounting, CRM, inventory and other systems talk to each other, so data is entered once and is right everywhere.</p></li>
+<li class="svc" data-tone="1" data-group="ai"><div class="svc-top"><span class="svc-num" aria-hidden="true">11</span><span class="svc-group">AI &amp; Business Solutions</span></div><span class="svc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic lucide lucide-layout-dashboard" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg></span><h3>Dashboards and Reporting</h3><p>The numbers you need, in one place and up to date, without the weekly spreadsheet exercise.</p></li>
+<li class="svc" data-tone="2" data-group="ai"><div class="svc-top"><span class="svc-num" aria-hidden="true">12</span><span class="svc-group">AI &amp; Business Solutions</span></div><span class="svc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic lucide lucide-refresh-cw" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg></span><h3>Modernising Older Applications</h3><p>Giving the systems you rely on a new lease of life, with the documentation and training to keep them yours.</p></li>
+<li class="svc" data-tone="0" data-group="consulting"><div class="svc-top"><span class="svc-num" aria-hidden="true">13</span><span class="svc-group">Consulting</span></div><span class="svc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic lucide lucide-cloud-upload lucide-upload-cloud" aria-hidden="true"><path d="M12 13v8"></path><path d="M5 16.75A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742"></path><path d="m9 16 3-3 3 3"></path></svg></span><h3>Cloud Migration Strategy and Modernisation</h3><p>Planning your move to the cloud, and modernising what you already run, at a pace your business and your people are comfortable with.</p></li>
+<li class="svc" data-tone="1" data-group="consulting"><div class="svc-top"><span class="svc-num" aria-hidden="true">14</span><span class="svc-group">Consulting</span></div><span class="svc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic lucide lucide-server-cog" aria-hidden="true"><path d="m10.852 14.772-.383.923"></path><path d="M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923"></path><path d="m13.148 9.228.383-.923"></path><path d="m13.53 15.696-.382-.924a3 3 0 1 1-2.296-5.544"></path><path d="m14.772 10.852.923-.383"></path><path d="m14.772 13.148.923.383"></path><path d="M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5"></path><path d="M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5"></path><path d="M6 18h.01"></path><path d="M6 6h.01"></path><path d="m9.228 10.852-.923-.383"></path><path d="m9.228 13.148-.923.383"></path></svg></span><h3>IT Managed Services</h3><p>Day to day care of your cloud, your appliances and hardware, and the custom apps we build for you, so your team can focus on the business.</p></li>
+<li class="svc" data-tone="2" data-group="consulting"><div class="svc-top"><span class="svc-num" aria-hidden="true">15</span><span class="svc-group">Consulting</span></div><span class="svc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic lucide lucide-scale" aria-hidden="true"><path d="M12 3v18"></path><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"></path><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M7 21h10"></path></svg></span><h3>AI Governance and Advisory</h3><p>Honest advice on where AI will help and where it will not, with clear, humane rules for using it that your people can actually follow.</p></li>
+<li class="svc" data-tone="0" data-group="consulting"><div class="svc-top"><span class="svc-num" aria-hidden="true">16</span><span class="svc-group">Consulting</span></div><span class="svc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic lucide lucide-clipboard-check" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="m9 14 2 2 4-4"></path></svg></span><h3>IT Service and Operations Management</h3><p>Clear ownership and simple routines, so everyone knows who to call, and problems are seen before your users notice them.</p></li>
+<li class="svc" data-tone="1" data-group="consulting"><div class="svc-top"><span class="svc-num" aria-hidden="true">17</span><span class="svc-group">Consulting</span></div><span class="svc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic lucide lucide-cloud-cog" aria-hidden="true"><path d="m10.852 19.772-.383.924"></path><path d="m13.148 14.228.383-.923"></path><path d="M13.148 19.772a3 3 0 1 0-2.296-5.544l-.383-.923"></path><path d="m13.53 20.696-.382-.924a3 3 0 1 1-2.296-5.544"></path><path d="m14.772 15.852.923-.383"></path><path d="m14.772 18.148.923.383"></path><path d="M4.2 15.1a7 7 0 1 1 9.93-9.858A7 7 0 0 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.2"></path><path d="m9.228 15.852-.923-.383"></path><path d="m9.228 18.148-.923.383"></path></svg></span><h3>Cloud Operating Models</h3><p>One shared way of working in the cloud, and a monthly bill that makes sense to everyone.</p></li>
+<li class="svc" data-tone="2" data-group="consulting"><div class="svc-top"><span class="svc-num" aria-hidden="true">18</span><span class="svc-group">Consulting</span></div><span class="svc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic lucide lucide-shield-check" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></span><h3>Cybersecurity</h3><p>Protecting your business and your customers’ data with practical, proportionate security: assessing where you stand, closing the gaps that matter, and keeping the evidence auditors and partners ask for.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec well" aria-labelledby="collab-h">
+  <div class="wrap">
+    <div class="split reveal">
+      <h2 id="collab-h">Collaborations</h2>
+      <p class="lead">We have walked alongside manufacturers, industrial groups and consumer brands across Malaysia.</p>
+    </div>
+    <ul class="logos reveal">
+      <li><img src="../assets/logos/surya-group.png" alt="Surya Group" width="286" height="320" loading="lazy" decoding="async" style="height:84px"></li>
+      <li><img src="../assets/logos/etd-td.png" alt="ETD-TD" width="200" height="108" loading="lazy" decoding="async" style="height:50px"></li>
+      <li><img src="../assets/logos/actron.png" alt="Actron Technology" width="447" height="221" loading="lazy" decoding="async" style="height:60px"></li>
+      <li><img src="../assets/logos/nutworkz.png" alt="Nutworkz Sdn Bhd" width="319" height="82" loading="lazy" decoding="async" style="height:40px"></li>
+      <li><img src="../assets/logos/cloudmile.svg" alt="CloudMile" width="164" height="30" loading="lazy" decoding="async" style="height:28px"></li>
+    </ul>
+    <div class="well-foot reveal"><a class="btn btn-line" href="https://terra-tech.io/client-stories">See client stories</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-ftr">
+  <div class="wrap">
+    <div class="colophon">
+      <div>
+        <img class="wordmark" src="../assets/brand/td-wordmark-dark.svg" alt="Terra Digital Sdn Bhd" width="585" height="128" loading="lazy" decoding="async">
+        <address>B-12-23a, Tower B, The Scott Garden, Old Klang Road, 58100 Kuala Lumpur, Malaysia.<br><a href="mailto:consulting@terra-tech.io">consulting@terra-tech.io</a><br><a href="tel:+60166079908">+60 16-607 9908</a></address>
+      </div>
+      <nav class="cols" aria-label="Site">
+        <div><h2>Who we are</h2><ul><li><a href="https://terra-tech.io/the-firm">The Firm</a></li><li><a href="https://terra-tech.io/our-people">Our People</a></li><li><a href="https://terra-tech.io/careers">Careers</a></li></ul></div>
+        <div><h2>Our work</h2><ul><li><a href="https://terra-tech.io/client-stories">Client stories</a></li></ul></div>
+        <div><h2>Contact</h2><ul><li><a href="https://terra-tech.io/contact">Start a conversation</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="legal"><span>© 2026 Terra Digital Sdn Bhd</span><nav aria-label="Legal"><a href="https://terra-tech.io/privacy">Privacy Notice (PDPA)</a><a href="https://terra-tech.io/terms">Terms of Use</a></nav></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- reveal on scroll, once (first, so the page still shows if anything below throws) --- */
+  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => rv.observe(el));
+
+  /* --- header: hairline once content passes under it --- */
+  const hdr = document.querySelector('[data-hdr]');
+  const edge = () => hdr.classList.toggle('scrolled', scrollY > 4);
+  addEventListener('scroll', edge, { passive: true }); edge();
+
+  /* --- disclosure menus (the "Who we are" dropdown and the phone menu): Esc, outside click and leaving close them --- */
+  document.querySelectorAll('[aria-controls]').forEach(btn => {
+    if (!btn.matches('.drop-btn, .menu-btn')) return;
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    const set = open => { btn.setAttribute('aria-expanded', open); panel.hidden = !open; };
+    btn.addEventListener('click', () => set(panel.hidden));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { set(false); btn.focus(); } });
+    document.addEventListener('pointerdown', e => { if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) set(false); });
+    panel.addEventListener('focusout', e => { if (!panel.contains(e.relatedTarget) && e.relatedTarget !== btn) set(false); });
+    panel.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  });
+
+  /* --- hero tiles lean with the pointer, each at its own depth, eased toward it each frame --- */
+  const field = document.querySelector('[data-tiles]');
+  if (field && matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    const tiles = [...field.children].map(t => ({ el: t.firstElementChild, d: +t.dataset.depth, x: 0, y: 0 }));
+    let gx = 0, gy = 0, raf = 0;
+    const step = () => {
+      let moving = false;
+      tiles.forEach(t => {
+        t.x += (gx * t.d - t.x) * .1; t.y += (gy * t.d - t.y) * .1;
+        t.el.style.setProperty('--px', t.x.toFixed(2) + 'px'); t.el.style.setProperty('--py', t.y.toFixed(2) + 'px');
+        if (Math.abs(gx * t.d - t.x) + Math.abs(gy * t.d - t.y) > .05) moving = true;
+      });
+      raf = moving ? requestAnimationFrame(step) : 0;
+    };
+    const hero = field.closest('.hero');
+    hero.addEventListener('pointermove', e => { const b = hero.getBoundingClientRect(); gx = ((e.clientX - b.left) / b.width - .5) * -22; gy = ((e.clientY - b.top) / b.height - .5) * -16; if (!raf) raf = requestAnimationFrame(step); });
+    hero.addEventListener('pointerleave', () => { gx = gy = 0; if (!raf) raf = requestAnimationFrame(step); });
+  }
+
+  /* --- services: filter, arrow buttons, and mouse drag with momentum that settles on a card --- */
+  const track = document.querySelector('[data-track]'), live = document.querySelector('[data-live]');
+  const prev = document.querySelector('[data-dir="-1"]'), next = document.querySelector('[data-dir="1"]');
+  const cards = [...track.children];
+  const visible = () => cards.filter(c => !c.hidden);
+  const ends = () => { prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4; };
+  let endsRaf = 0; track.addEventListener('scroll', () => { if (!endsRaf) endsRaf = requestAnimationFrame(() => { endsRaf = 0; ends(); }); }, { passive: true });
+  addEventListener('resize', ends); ends();
+  const stepW = () => { const v = visible(); return v.length > 1 ? v[1].offsetLeft - v[0].offsetLeft : track.clientWidth; };
+  [prev, next].forEach(b => b.addEventListener('click', () => track.scrollBy({ left: +b.dataset.dir * stepW(), behavior: reduce ? 'auto' : 'smooth' })));
+  const names = { all: 'all 18 services', ai: '12 AI & Business Solutions services', consulting: '6 Consulting services' };
+  document.querySelectorAll('[data-filter]').forEach(btn => btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b === btn));
+    let n = 0;
+    cards.forEach(c => { const show = f === 'all' || c.dataset.group === f; c.hidden = !show; c.classList.remove('in'); if (show && !reduce) { void c.offsetWidth; c.style.setProperty('--n', Math.min(n++, 3)); c.classList.add('in'); } });
+    track.scrollTo({ left: 0, behavior: 'auto' }); ends();
+    live.textContent = `Showing ${names[f]}`;
+  }));
+  const project = v => (v / 1000) * 0.998 / (1 - 0.998);   // Apple's deceleration projection: px/s -> px
+  let drag = null, moved = false;
+  track.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;  // touch scrolls natively
+    drag = { x: e.clientX, left: track.scrollLeft, hist: [[e.clientX, performance.now()]] }; moved = false;
+    track.setPointerCapture(e.pointerId); track.classList.add('dragging');
+  });
+  track.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) moved = true;
+    track.scrollLeft = drag.left - dx;
+    drag.hist.push([e.clientX, performance.now()]); if (drag.hist.length > 6) drag.hist.shift();
+  });
+  const release = () => {
+    if (!drag) return;
+    const a = drag.hist[0], b = drag.hist[drag.hist.length - 1];
+    const v = b[1] > a[1] ? -(b[0] - a[0]) / (b[1] - a[1]) * 1000 : 0;
+    const goal = track.scrollLeft + project(v), v0 = visible();
+    const snaps = v0.map(c => c.offsetLeft - v0[0].offsetLeft);
+    const target = snaps.reduce((best, s) => Math.abs(s - goal) < Math.abs(best - goal) ? s : best, 0);
+    drag = null;
+    track.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
+    setTimeout(() => track.classList.remove('dragging'), reduce ? 0 : 600);
+  };
+  track.addEventListener('pointerup', release); track.addEventListener('pointercancel', release);
+  track.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+})();
+</script>
+</body>
+</html>

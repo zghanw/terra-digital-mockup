@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('js')</script>
+<title>Terra Digital · Simpler, smarter and here to stay</title>
+<meta name="description" content="AI, custom software and IT consulting for growing Malaysian businesses, from a Kuala Lumpur team that stays long after go-live.">
+<meta name="theme-color" content="#060F24">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Terra Digital">
+<meta property="og:title" content="Simpler, smarter and here to stay. | Terra Digital">
+<meta property="og:description" content="AI, custom software and IT consulting for growing Malaysian businesses. Talk to a consultant on WhatsApp.">
+<!-- ponytail: og:image must be an absolute URL once this is deployed -->
+<meta property="og:image" content="preview-hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/brand/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/brand/favicon-180.png">
+<!-- ponytail: Google Fonts for the mockup; self-host before launch -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Terra Digital Sdn Bhd","url":"https://terra-tech.io/","logo":"https://terra-tech.io/brand/favicon-180.png","email":"consulting@terra-tech.io","telephone":"+60166079908","foundingDate":"2026","areaServed":"MY","address":{"@type":"PostalAddress","streetAddress":"B-12-23a, Tower B, The Scott Garden, Old Klang Road","postalCode":"58100","addressLocality":"Kuala Lumpur","addressCountry":"MY"},"knowsLanguage":["en","ms","zh"]}
+</script>
+<style>
+/* ---------- tokens: the reference's layout, in Terra navy #0B1B3D and teal #00A896 ---------- */
+:root{
+  --navy:#0B1B3D; --navy-900:#060F24; --navy-700:#172E5E;
+  --teal:#00A896; --teal-ink:#007A6D; --teal-soft:#E6F4F1;
+  --bg:#fff; --bg-2:#F3F5F7;
+  --ink:#0B1B3D; --ink-2:#47526B; --ink-3:#667089;
+  --line:rgba(11,27,61,.10); --line-2:rgba(11,27,61,.2);
+  --on-dark-2:rgba(255,255,255,.74); --on-dark-3:rgba(255,255,255,.58); --line-dark:rgba(255,255,255,.14);
+  --error:#B3361E;
+  --ease:cubic-bezier(.32,.72,0,1);           /* critically damped: settles without bouncing */
+  --sans:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  --pad:clamp(20px,4.5vw,56px);
+  --max:1320px;
+  --edge:max(var(--pad),calc((100vw - var(--max)) / 2 + var(--pad)));   /* where wrapped content starts, for full-bleed rows */
+  --nav-h:72px;
+  --r-xl:clamp(24px,3vw,40px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{font:400 1rem/1.55 var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+p{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-64px;z-index:100;background:var(--teal);color:var(--navy);padding:10px 16px;border-radius:999px;font-weight:600}
+.skip:focus{top:12px}
+em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.005em}
+
+/* ---------- buttons and pills: feedback on press ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:.9375rem;line-height:1;white-space:nowrap;cursor:pointer;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .12s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-teal{background:var(--teal);color:var(--navy)}
+.btn-teal:hover{background:#13BBA8}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy svg{color:var(--teal)}
+.btn-navy:hover{background:var(--navy-700)}
+.btn-ghost{border-color:var(--line-2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+.on-dark .btn-ghost,.btn-ghost.dark{border-color:rgba(255,255,255,.3);color:#fff}
+.on-dark .btn-ghost:hover,.btn-ghost.dark:hover{border-color:#fff}
+.on-dark .brief .btn-ghost{border-color:var(--line-2);color:var(--ink)}   /* the brief is a white card inside the dark panel */
+.on-dark .brief .btn-ghost:hover{border-color:var(--ink)}
+.btn-sm{min-height:40px;padding:0 16px;font-size:.875rem}
+.chev{font-size:1.05em;line-height:1;transition:transform .3s var(--ease)}
+.btn:hover .chev{transform:translateX(3px)}
+
+/* ---------- header: clear over the hero, then follows the surface beneath it ---------- */
+.hdr{position:fixed;inset:0 0 auto;z-index:60;color:#fff;border-bottom:1px solid transparent;transition:background-color .3s ease,border-color .3s ease,color .3s ease}
+.hdr[data-on="light"]{color:var(--ink);background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border-bottom-color:var(--line)}
+.hdr[data-on="dark"]{background:rgba(6,15,36,.62);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-bottom-color:var(--line-dark)}
+.hdr-in{display:flex;align-items:center;gap:28px;height:var(--nav-h)}
+.logo img{width:122px;height:auto}
+.logo .wm-light{display:none}
+.hdr[data-on="light"] .logo .wm-light{display:block}
+.hdr[data-on="light"] .logo .wm-dark{display:none}
+.place{font-size:.8125rem;opacity:.72;font-variant-numeric:tabular-nums}
+.place b{font-weight:600;opacity:1}
+.hdr-act{display:flex;align-items:center;gap:10px;margin-left:auto}
+.menu-btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 4px 0 14px;border:0;border-radius:999px;background:none;font-weight:600;font-size:.875rem;cursor:pointer}
+.menu-btn i{display:grid;place-content:center;gap:4px;width:36px;height:36px;border-radius:50%;background:var(--teal);transition:transform .3s var(--ease)}
+.menu-btn i::before,.menu-btn i::after{content:"";width:14px;height:1.5px;background:var(--navy)}
+.menu-btn:hover i{transform:scale(1.06)}
+dialog.menu{width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;padding:0;background:var(--navy-900);color:#fff}
+dialog.menu::backdrop{background:rgba(6,15,36,.6)}
+.menu-in{display:flex;flex-direction:column;min-height:100%;padding-bottom:40px}
+.menu-top{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+.menu-close{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-dark);background:none;color:#fff;font-size:1.25rem;cursor:pointer}
+.menu nav{display:flex;flex-direction:column;margin-top:clamp(32px,8vh,80px)}
+.menu nav a{display:flex;align-items:baseline;gap:18px;padding:14px 0;border-top:1px solid var(--line-dark);font-size:clamp(2rem,1.2rem + 3.6vw,4rem);font-weight:600;letter-spacing:-.035em;line-height:1.05;transition:color .2s}
+.menu nav a span{font-size:.875rem;font-weight:500;letter-spacing:0;color:var(--on-dark-3);width:2rem}
+.menu nav a:hover{color:var(--teal)}
+.menu-foot{margin-top:auto;padding-top:32px;display:flex;flex-wrap:wrap;gap:12px 32px;color:var(--on-dark-2);font-size:.9375rem}
+.menu-foot a{color:#fff;font-weight:600}
+
+/* ---------- hero: deep navy with a teal glow rising from the lower left ---------- */
+.hero{position:relative;color:#fff;overflow:clip;border-radius:0 0 var(--r-xl) var(--r-xl);padding-bottom:clamp(150px,15vw,190px);
+  background:
+    radial-gradient(52% 70% at 6% 108%,rgba(0,168,150,.78) 0%,rgba(0,168,150,.3) 42%,rgba(0,168,150,0) 72%),
+    radial-gradient(38% 46% at 42% 118%,rgba(0,168,150,.34),rgba(0,168,150,0) 70%),
+    linear-gradient(180deg,#040A1A 0%,var(--navy) 68%,#0D2848 100%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;padding-top:calc(var(--nav-h) + clamp(44px,8vh,96px))}
+h1{font-size:clamp(3rem,1.2rem + 6vw,6.75rem);font-weight:600;line-height:.96;letter-spacing:-.045em}
+h1 .ln{display:block}
+h1 em{font-size:1.06em;letter-spacing:-.02em;color:#fff}
+.hero-side{justify-self:end;max-width:360px;padding-top:10px}
+.hero-side p{color:var(--on-dark-2);font-size:.9375rem;line-height:1.6}
+.hero-side .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-top:clamp(56px,10vh,120px)}
+.social{display:flex;gap:10px;list-style:none;padding:0}
+.social a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid var(--line-dark);transition:background-color .2s,border-color .2s}
+.social a:hover{background:var(--teal);border-color:var(--teal);color:var(--navy)}
+.social svg{width:17px;height:17px}
+.stats{display:flex;gap:clamp(28px,4vw,56px)}
+.stat{min-width:170px;padding-top:18px;border-top:1px solid var(--line-dark)}
+.stat b{display:block;font-size:clamp(2.75rem,1.6rem + 2.6vw,4.25rem);font-weight:500;letter-spacing:-.04em;line-height:1}
+.stat>span{display:block;margin-top:10px;font-size:.8125rem;line-height:1.4;color:var(--on-dark-3);max-width:19ch}
+/* the headline rises in once, line by line */
+.js .hero .rise{opacity:0;transform:translateY(22px);animation:rise 1s var(--ease) forwards;animation-delay:calc(var(--n,0) * 90ms + 80ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* ---------- the white card that overlaps the hero ---------- */
+.intro{position:relative;z-index:2;margin-top:calc(-1 * clamp(110px,11vw,140px))}
+.card{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 44px 90px -54px rgba(11,27,61,.42);padding:0 clamp(22px,4vw,56px) clamp(36px,4.5vw,64px)}
+.promises{list-style:none;padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;border-bottom:1px solid var(--line);font-size:.875rem;font-weight:600}
+.promises li:not(:first-child):not(:last-child){margin-inline:auto}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr);gap:clamp(28px,5vw,64px);padding-top:clamp(32px,4vw,48px)}
+.faces{display:flex;padding-left:14px}
+.faces img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin-left:-14px;background:var(--bg-2)}
+.faces-cap{margin-top:14px;font-size:.8125rem;line-height:1.45;color:var(--ink-3)}
+.faces-cap b{display:block;color:var(--ink);font-weight:600}
+.statement{font-size:clamp(1.375rem,1rem + 1.15vw,2rem);font-weight:550;line-height:1.25;letter-spacing:-.022em}
+.about .btn{margin-top:24px}
+.rings{display:flex;justify-content:center;list-style:none;padding:0;margin-top:clamp(40px,5vw,64px)}
+.ring{position:relative;display:grid;place-content:center;justify-items:center;gap:12px;width:clamp(150px,14.5vw,196px);aspect-ratio:1;padding:22px;border-radius:50%;border:1px solid var(--line);background:#fff;text-align:center}
+.ring+.ring{margin-left:calc(-1 * clamp(14px,1.6vw,22px))}
+.ring img{width:auto;max-width:96px;max-height:34px;object-fit:contain;filter:brightness(0) saturate(100%) invert(9%) sepia(32%) saturate(2800%) hue-rotate(205deg);opacity:.78}
+.ring span{font-size:.75rem;line-height:1.35;color:var(--ink-2);max-width:13ch}
+.rings-cap{text-align:center;margin-top:20px;font-size:.8125rem;color:var(--ink-3)}
+
+/* ---------- section heads ---------- */
+.sec{padding-block:clamp(96px,11vw,150px)}
+.head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}
+h2{font-size:clamp(2.375rem,1.4rem + 3.3vw,4.25rem);font-weight:600;line-height:1;letter-spacing:-.04em}
+h2 em{color:var(--teal-ink);font-size:1.06em}
+.on-dark h2 em{color:var(--teal)}
+.sub{margin-top:16px;color:var(--ink-2);max-width:38em}
+.on-dark .sub{color:var(--on-dark-2)}
+
+/* ---------- featured works: a drag-to-browse row ---------- */
+.works{padding-bottom:clamp(72px,8vw,110px)}
+.track{display:flex;gap:clamp(16px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);padding:0 var(--edge) 12px;margin-top:clamp(36px,4vw,52px);scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track.dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.track img{-webkit-user-drag:none}
+@media (pointer:fine){.track{cursor:grab}}
+.work{flex:none;width:clamp(290px,56vw,780px);scroll-snap-align:start}
+.art{position:relative;aspect-ratio:16/10;border-radius:24px;overflow:hidden;container-type:inline-size;isolation:isolate}
+.art .tag{position:absolute;top:5.5cqw;left:5.5cqw;z-index:3}
+.art .tag img{height:6cqw;width:auto;filter:brightness(0) invert(1)}
+.art .meta{position:absolute;top:5.5cqw;right:5.5cqw;z-index:3;font-size:max(.75rem,1.7cqw);line-height:1.35;color:rgba(255,255,255,.88);text-align:right}
+.big{position:absolute;left:4.5cqw;bottom:-4.2cqw;z-index:1;font-size:26cqw;font-weight:600;letter-spacing:-.065em;line-height:1;color:#fff;white-space:nowrap}
+/* a real 3D phone: a titanium body extruded from stacked layers, a glass front with the real screen, and a soft shadow.
+   --w sets its width; --rx/--ry/--rz its pose (JS nudges --rx/--ry toward the pointer) */
+.phone3d{position:absolute;z-index:2;width:var(--w);aspect-ratio:9/19;perspective:calc(var(--w) * 9);
+  --t:calc(var(--w) * .105); --r:calc(var(--w) * .165); --rim:calc(var(--w) * .016); --bez:calc(var(--w) * .036)}
+.p3-body{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateZ(var(--rz,0deg)) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+.p3-layer{position:absolute;inset:0;border-radius:var(--r);transform:translateZ(calc(var(--t) * var(--k) / -14));
+  background:linear-gradient(100deg,#1b2029 0%,#868d99 14%,#3a404b 30%,#14181f 52%,#5d646f 74%,#b4bac4 88%,#2c323c 100%)}
+.p3-layer:last-child{background:#1a1f27}
+.p3-front{position:absolute;inset:0;border-radius:var(--r);padding:var(--rim);transform:translateZ(.5px);
+  background:linear-gradient(135deg,#c3c9d2 0%,#4b525e 22%,#1b1f27 48%,#59606c 72%,#cfd4db 100%)}
+.p3-glass{height:100%;padding:var(--bez);border-radius:calc(var(--r) - var(--rim));background:#03050a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.p3-screen{position:relative;height:100%;overflow:hidden;border-radius:calc(var(--r) - var(--rim) - var(--bez));background:#000}
+.p3-screen img{width:100%;height:100%;object-fit:cover;object-position:top}
+.p3-island{position:absolute;top:calc(var(--w) * .035);left:50%;width:31%;height:calc(var(--w) * .088);transform:translateX(-50%);border-radius:999px;background:#000}
+.p3-glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.07) 26%,rgba(255,255,255,0) 42%,rgba(255,255,255,0) 72%,rgba(255,255,255,.1) 100%);
+  background-size:180% 100%;background-position:calc(50% + var(--gx,0) * 1%) 0}
+.p3-shadow{position:absolute;left:8%;right:-14%;bottom:-9%;height:11%;border-radius:50%;background:rgba(3,8,20,.55);filter:blur(calc(var(--w) * .07));transform:rotate(var(--rz,0deg))}
+.art-surya{background:linear-gradient(180deg,#073F3B 0%,#127D71 52%,#3FA594 100%)}
+.art-surya .phone3d{--w:25cqw;left:48%;top:5%;--rz:-11deg;--ry:24deg;--rx:9deg}
+.art-surya .note{position:absolute;left:5.5cqw;top:44%;z-index:3;font-size:max(.75rem,1.6cqw);color:rgba(255,255,255,.85);max-width:24cqw;line-height:1.4}
+.art-etd{background:radial-gradient(70% 90% at 92% 0%,rgba(0,168,150,.5),rgba(0,168,150,0) 62%),linear-gradient(160deg,#16325C 0%,var(--navy-900) 100%)}
+.art-etd .screen{position:absolute;z-index:2;right:-7cqw;top:17%;width:66cqw;border-radius:1.4cqw;overflow:hidden;box-shadow:0 4cqw 8cqw -3cqw rgba(0,0,0,.6);
+  transform:perspective(140cqw) rotateY(-16deg) rotateX(5deg);transform-origin:100% 50%}   /* turned like the phone, so both read as real objects */
+.art-etd .screen img{width:100%;height:auto}
+.art-etd .phone3d{--w:15cqw;right:45cqw;top:27%;--rz:6deg;--ry:-24deg;--rx:7deg}
+.art-etd .big{font-size:21cqw}
+.art-you{display:flex;flex-direction:column;justify-content:space-between;padding:5.5cqw;background:radial-gradient(70% 80% at 100% 100%,rgba(0,168,150,.22),rgba(0,168,150,0) 70%),var(--teal-soft)}
+.art-you .q{font-family:var(--serif);font-style:italic;font-size:17cqw;line-height:.9;color:var(--teal-ink);letter-spacing:-.02em}
+.art-you p{font-size:max(.9375rem,2.4cqw);line-height:1.4;max-width:30ch;color:var(--ink)}
+.art-you .btn{align-self:flex-start;margin-top:3cqw}
+.work h3{margin-top:18px;font-size:1.25rem;font-weight:600;letter-spacing:-.015em;color:var(--teal-ink)}
+.work p.w-sub{margin-top:4px;font-size:.875rem;color:var(--ink-3)}
+.work a.w-link{display:inline-block;margin-top:8px;font-size:.875rem;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px}
+.drag-cursor{position:fixed;left:0;top:0;z-index:70;display:grid;place-content:center;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--navy);color:#fff;
+  font-size:.75rem;font-weight:700;line-height:1.25;text-align:center;letter-spacing:.02em;pointer-events:none;opacity:0;scale:.5;transition:opacity .25s ease,scale .35s var(--ease)}
+.drag-cursor.on{opacity:1;scale:1}
+.drag-cursor.down{scale:.82}
+
+/* ---------- services: an inset dark panel with very large lines ---------- */
+.panel{margin-inline:clamp(8px,1.2vw,16px);border-radius:var(--r-xl);color:#fff;background:radial-gradient(48% 60% at 100% 0%,rgba(0,168,150,.24),rgba(0,168,150,0) 70%),var(--navy-900)}
+.svc{list-style:none;padding:0;margin-top:clamp(40px,5vw,64px);border-bottom:1px solid var(--line-dark)}
+.svc li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,21rem) 44px;align-items:center;gap:clamp(16px,3vw,40px);padding:clamp(14px,1.8vw,22px) 0;border-top:1px solid var(--line-dark)}
+.svc h3{font-size:clamp(2.25rem,1.1rem + 4.4vw,5.5rem);font-weight:600;line-height:1.02;letter-spacing:-.05em;transition:color .3s ease,transform .5s var(--ease)}
+.svc p{color:var(--on-dark-2);font-size:.9375rem;line-height:1.5}
+.svc .num{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-dark);font-size:.75rem;font-weight:600;transition:background-color .3s,border-color .3s,color .3s}
+@media (hover:hover){
+  .svc li:hover h3{color:var(--teal);transform:translateX(12px)}
+  .svc li:hover .num{background:var(--teal);border-color:var(--teal);color:var(--navy)}
+}
+.all{margin-top:32px}
+.all summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);font-weight:600;font-size:.875rem;cursor:pointer;list-style:none}
+.all summary::-webkit-details-marker{display:none}
+.all summary::after{content:"+";font-size:1.1rem;line-height:1}
+.all[open] summary::after{content:"\2212"}
+.all-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(32px,5vw,72px);margin-top:28px}
+.all h4{font-size:1rem;font-weight:600;padding-bottom:10px;border-bottom:1px solid var(--line-dark)}
+.all ol{list-style:none;padding:0}
+.all li{display:grid;grid-template-columns:2.25rem 1fr;padding:12px 0;border-bottom:1px solid var(--line-dark);font-size:.9375rem}
+.all li span{color:var(--on-dark-3);font-variant-numeric:tabular-nums}
+.all li p{grid-column:2;color:var(--on-dark-2);font-size:.875rem;margin-top:2px}
+
+/* ---------- team ---------- */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.5vw,32px);margin-top:clamp(36px,4vw,52px)}
+.member img.photo{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px;background:var(--bg-2)}
+.member h3{margin-top:18px;font-size:1.375rem;font-weight:600;letter-spacing:-.02em}
+.role{font-size:.875rem;font-weight:600;color:var(--teal-ink);margin-top:2px}
+.bio{margin-top:12px;font-size:.9375rem;line-height:1.6;color:var(--ink-2)}
+.member-more{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.8125rem;color:var(--ink-3)}
+.prev{display:inline-flex;align-items:center;gap:8px}
+.prev img{height:15px;width:auto;opacity:.85}
+.member-more a{font-weight:600;color:var(--teal-ink)}
+
+/* ---------- how we start ---------- */
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);margin-top:clamp(36px,4vw,52px)}
+.steps li{padding:clamp(24px,3vw,36px);border-radius:24px;background:var(--bg-2)}
+.steps .n{display:block;font-size:clamp(2.5rem,1.8rem + 1.6vw,3.5rem);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--teal-ink)}
+.steps h3{margin-top:28px;font-size:1.25rem;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.steps p{margin-top:10px;font-size:.9375rem;color:var(--ink-2)}
+
+/* ---------- contact: the hero's glow again, as an inset panel ---------- */
+.talk{background:
+    radial-gradient(52% 70% at 0% 105%,rgba(0,168,150,.62) 0%,rgba(0,168,150,.22) 42%,rgba(0,168,150,0) 72%),
+    linear-gradient(180deg,var(--navy-900) 0%,var(--navy) 100%)}
+.talk-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:start}
+.talk h2{font-size:clamp(3rem,1.4rem + 5.4vw,6.25rem);letter-spacing:-.05em}
+.direct{list-style:none;padding:0;margin-top:36px;display:grid;gap:10px}
+.direct a,.direct div{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid var(--line-dark);transition:background-color .2s,border-color .2s}
+.direct a:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28)}
+.direct i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:rgba(0,168,150,.18);color:var(--teal)}
+.direct i svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.direct b{display:block;font-weight:600}
+.direct small{display:block;font-size:.8125rem;color:var(--on-dark-3)}
+.brief{background:#fff;color:var(--ink);border-radius:24px;padding:clamp(24px,3vw,36px);box-shadow:0 40px 80px -40px rgba(0,0,0,.5)}
+.brief h3{font-size:1.375rem;font-weight:600;letter-spacing:-.02em}
+.brief .hint{margin-top:6px;font-size:.875rem;color:var(--ink-3)}
+.field{margin-top:20px}
+.field label,.field legend{display:block;font-size:.8125rem;font-weight:600;margin-bottom:8px}
+.field input,.field textarea{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line-2);background:#fff;font-size:1rem;transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:120px;resize:vertical;line-height:1.5}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--teal-ink);box-shadow:0 0 0 3px rgba(0,168,150,.2)}
+.field input::placeholder,.field textarea::placeholder{color:var(--ink-3)}
+.err{display:none;margin-top:6px;font-size:.8125rem;color:var(--error)}
+.bad .err{display:block}
+.bad textarea{border-color:var(--error)}
+fieldset{border:0;padding:0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;margin:0;font-weight:inherit}
+.chips input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);font-size:.875rem;font-weight:550;transition:background-color .2s,color .2s,border-color .2s}
+.chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--teal-ink);outline-offset:2px}
+.brief-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.fine{margin-top:14px;font-size:.8125rem;color:var(--ink-3)}
+
+footer{padding-block:36px}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;font-size:.875rem;color:var(--ink-3)}
+.foot img{width:110px;height:auto}
+.foot nav{display:flex;gap:24px;margin-left:auto}
+.foot nav a:hover{color:var(--ink)}
+
+/* ---------- reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- smaller screens ---------- */
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hero-side{justify-self:start;max-width:34em;padding-top:0}
+  .promises{flex-wrap:wrap;justify-content:flex-start}
+  .promises li:not(:first-child):not(:last-child){margin-inline:0}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .rings{flex-wrap:wrap;gap:12px}
+  .ring+.ring{margin-left:0}
+  .svc li{grid-template-columns:minmax(0,1fr) 44px}
+  .svc p{grid-column:1 / -1;grid-row:2;max-width:36em}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .talk-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  .place{display:none}
+  .hdr-act .btn{display:none}
+  .hero-foot{flex-direction:column-reverse;align-items:stretch;gap:36px}
+  .stats{gap:20px}
+  .stat{min-width:0;flex:1}
+  .promises{flex-direction:column;align-items:flex-start;gap:10px}
+  .ring{width:calc((100% - 24px) / 3);padding:12px;gap:8px}
+  .ring span{display:none}   /* captions don't fit a phone-sized circle; logos only, so the circles stay round */
+  .ring img{max-width:70px;max-height:26px}
+  .work{width:84vw}
+  .art{aspect-ratio:4/5}
+  .big{font-size:30cqw;bottom:-5cqw}
+  .art .tag img{height:8cqw}
+  .art .meta,.art-surya .note{font-size:.75rem}
+  .art-surya .phone3d{--w:38cqw;left:46%;top:12%}
+  .art-surya .note{top:auto;bottom:34cqw;max-width:40cqw}
+  .art-etd .screen{width:120cqw;right:-50cqw;top:22%}
+  .art-etd .phone3d{--w:30cqw;right:auto;left:9cqw;top:26%}
+  .art-etd .big{font-size:25cqw}
+  .art-you .q{font-size:30cqw}
+  .art-you p{font-size:1rem}
+  .team{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .all-grid{grid-template-columns:minmax(0,1fr)}
+  .foot nav{margin-left:0}
+}
+@media (max-width:360px){
+  .logo img{width:104px}
+  .menu-btn span{display:none}
+}
+@media (pointer:coarse){
+  .member-more a,.foot nav a,.work a.w-link{display:inline-block;padding-block:12px;margin-block:-12px}
+  .chips span{height:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal,.js .hero .rise{opacity:1;transform:none;transition:none;animation:none}
+  .svc h3,.btn,.chev{transition:none}
+  .drag-cursor{display:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  .hdr[data-on="light"]{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .hdr[data-on="dark"]{background:var(--navy-900);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (prefers-contrast:more){
+  :root{--ink-2:#26314A;--ink-3:#3A4560;--line:rgba(11,27,61,.3);--line-2:rgba(11,27,61,.5);--on-dark-2:#fff;--on-dark-3:rgba(255,255,255,.88);--line-dark:rgba(255,255,255,.4)}
+}
+@media (forced-colors:active){
+  .btn,.chips span,.ring{border:1px solid ButtonText}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" data-hdr data-on="hero">
+  <div class="wrap hdr-in">
+    <a class="logo" href="#top" aria-label="Terra Digital home">
+      <img class="wm-dark" src="../assets/brand/td-wordmark-dark.svg" alt="Terra Digital" width="132" height="29">
+      <img class="wm-light" src="../assets/brand/td-wordmark-light.svg" alt="" width="132" height="29">
+    </a>
+    <p class="place">Kuala Lumpur, MY <b data-clock>&nbsp;</b></p>
+    <div class="hdr-act">
+      <a class="btn btn-teal btn-sm" href="#talk" data-track="nav-talk">Let’s talk</a>
+      <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="wrap menu-in">
+    <div class="menu-top">
+      <img src="../assets/brand/td-wordmark-dark.svg" alt="Terra Digital" width="122" height="27">
+      <button class="menu-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <nav aria-label="Primary">
+      <a href="#work"><span>01</span>Featured works</a>
+      <a href="#services"><span>02</span>Our services</a>
+      <a href="#team"><span>03</span>Our team</a>
+      <a href="#start"><span>04</span>How we start</a>
+      <a href="#talk"><span>05</span>Let’s talk</a>
+    </nav>
+    <div class="menu-foot">
+      <span>WhatsApp <a data-wa="Hi Terra Digital, I have a question: " data-track="wa-menu" href="https://wa.me/60166079908">+60 16-607 9908</a></span>
+      <span>Email <a href="mailto:consulting@terra-tech.io">consulting@terra-tech.io</a></span>
+    </div>
+  </div>
+</dialog>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top" data-theme="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <h1><span class="ln rise" style="--n:0">Simpler,</span><span class="ln rise" style="--n:1">Smarter and</span><span class="ln rise" style="--n:2"><em>Here to stay.</em></span></h1>
+      <div class="hero-side rise" style="--n:4">
+        <p>Based in Kuala Lumpur, we’re an AI, software and IT consulting team for growing Malaysian businesses. We plan it, build it, and look after it long after go-live.</p>
+        <div class="acts">
+          <a class="btn btn-teal" data-wa="Hi Terra Digital, I’d like to talk to a consultant about " data-track="wa-hero" href="https://wa.me/60166079908">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1-1.4-.6-2.4-1.5-3.2-2.8-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3c-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.3Z"/></svg>
+            Talk to a consultant</a>
+          <a class="btn btn-ghost dark" href="#about" data-track="hero-learn">Learn more <span class="chev" aria-hidden="true">›</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-foot rise" style="--n:6">
+      <ul class="social" aria-label="Contact">
+        <li><a data-wa="Hi Terra Digital, " data-track="wa-hero-icon" href="https://wa.me/60166079908" aria-label="WhatsApp us"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Z"/></svg></a></li>
+        <li><a href="mailto:consulting@terra-tech.io" aria-label="Email us"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Scott+Garden+Old+Klang+Road+Kuala+Lumpur" target="_blank" rel="noopener" aria-label="Our office on Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a></li>
+      </ul>
+      <div class="stats">
+        <div class="stat"><b>3</b><span>Languages our assistants speak: English, Bahasa Malaysia, <span lang="zh">中文</span></span></div>
+        <div class="stat"><b>18</b><span>Services across AI, software and consulting</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO CARD -->
+<section class="intro" id="about" data-theme="light">
+  <div class="wrap">
+    <div class="card reveal">
+      <ul class="promises">
+        <li>Leaders on every project</li>
+        <li>Personal replies, Monday to Friday</li>
+        <li>A plan at your pace</li>
+      </ul>
+      <div class="about">
+        <div>
+          <div class="faces">
+            <img src="../assets/people/thumb-calvin.jpg" alt="" width="66" height="66">
+            <img src="../assets/people/thumb-fae.jpg" alt="" width="66" height="66">
+            <img src="../assets/people/thumb-kai-sing.jpg" alt="" width="66" height="66">
+          </div>
+          <p class="faces-cap"><b>Calvin, Fae and Kai Sing</b>The team behind Terra Digital</p>
+        </div>
+        <div>
+          <p class="statement">We help growing Malaysian businesses spend less time re-typing and chasing spreadsheets, with AI, custom software and IT consulting that fits the way they already work.</p>
+          <a class="btn btn-navy btn-sm" href="#team" data-track="intro-team">Meet the team <span class="chev" aria-hidden="true">›</span></a>
+        </div>
+      </div>
+      <ul class="rings" aria-label="Clients and collaborators">
+        <li class="ring"><img src="../assets/logos/mono/etd-td.png" alt="ETD-TD"><span>HR system with mobile attendance</span></li>
+        <li class="ring"><img src="../assets/logos/mono/surya-group.png" alt="Surya Group" style="max-height:44px"><span>Booking platform in daily use</span></li>
+        <li class="ring"><img src="../assets/logos/mono/actron.png" alt="Actron Technology"></li>
+        <li class="ring"><img src="../assets/logos/mono/nutworkz.png" alt="Nutworkz Sdn Bhd"></li>
+        <li class="ring"><img src="../assets/logos/cloudmile.svg" alt="CloudMile" style="max-height:20px"></li>
+      </ul>
+      <p class="rings-cap">Clients and collaborators across Malaysia</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED WORKS -->
+<section class="sec works" id="work" data-theme="light">
+  <div class="wrap head-row reveal">
+    <h2>Featured <em>Works</em></h2>
+    <a class="btn btn-ghost btn-sm" data-wa="Hi Terra Digital, I’d like to start a project. Here’s what we need: " data-track="wa-works-start" href="https://wa.me/60166079908">Start a project <span class="chev" aria-hidden="true">›</span></a>
+  </div>
+  <div class="track reveal" data-track-row aria-label="Featured works, scroll sideways">
+    <article class="work">
+      <div class="art art-surya">
+        <div class="tag"><img src="../assets/logos/mono/surya-group.png" alt="Surya Group" width="200" height="120"></div>
+        <p class="meta">Web platform<br>Phone and laptop</p>
+        <p class="note">Yoga, wellness and pilates studios across Malaysia</p>
+        <div class="phone3d" data-tilt><span class="p3-shadow" aria-hidden="true"></span><div class="p3-body"><div class="p3-front"><div class="p3-glass"><div class="p3-screen">
+          <img src="../assets/stories/surya-1-home.webp" alt="Surya member site on a phone" width="585" height="1266" loading="lazy" decoding="async" draggable="false"><span class="p3-island"></span><span class="p3-glare"></span>
+        </div></div></div></div></div>
+        <span class="big" aria-hidden="true">surya</span>
+      </div>
+      <h3>Surya Online Booking Platform</h3>
+      <p class="w-sub">Members find a studio, book a class and buy class credits from their phone.</p>
+      <a class="w-link" href="https://suryaconnect.com.my" target="_blank" rel="noopener">suryaconnect.com.my <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="work">
+      <div class="art art-etd">
+        <div class="tag"><img src="../assets/logos/mono/etd-td.png" alt="ETD-TD" width="200" height="80"></div>
+        <p class="meta">HR system<br>Mobile attendance</p>
+        <div class="screen"><img src="../assets/stories/etd-1-signin-desk.webp" alt="ETD-TD HR portal on a laptop" width="1440" height="900" loading="lazy" decoding="async" draggable="false"></div>
+        <div class="phone3d" data-tilt><span class="p3-shadow" aria-hidden="true"></span><div class="p3-body"><div class="p3-front"><div class="p3-glass"><div class="p3-screen">
+          <img src="../assets/stories/etd-1-signin.webp" alt="ETD-TD sign-in with Face ID or fingerprint on a phone" width="585" height="1266" loading="lazy" decoding="async" draggable="false"><span class="p3-island"></span><span class="p3-glare"></span>
+        </div></div></div></div></div>
+        <span class="big" aria-hidden="true">etd-td</span>
+      </div>
+      <h3>ETD-TD Customised HR System</h3>
+      <p class="w-sub">Built around ETD-TD’s own HR processes, with attendance tracked on each person’s phone.</p>
+    </article>
+    <article class="work">
+      <div class="art art-you">
+        <span class="q" aria-hidden="true">Yours?</span>
+        <div>
+          <p>Have a system that’s been bothering you? Tell us about it in your own words. We’ll reply personally.</p>
+          <a class="btn btn-navy" data-wa="Hi Terra Digital, I saw your work. I’d like to ask about " data-track="wa-works-card" href="https://wa.me/60166079908">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Z"/></svg>Tell us on WhatsApp</a>
+        </div>
+      </div>
+      <h3>Your project, next</h3>
+      <p class="w-sub">There’s no such thing as too early or too small.</p>
+    </article>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec panel on-dark" id="services" data-theme="dark">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div>
+        <h2>Our <em>Services</em></h2>
+        <p class="sub">Two practices: AI and business software built around your people, and consulting on the technology you already run.</p>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="#start">How we start <span class="chev" aria-hidden="true">›</span></a>
+    </div>
+    <ul class="svc">
+      <li class="reveal"><h3>AI Assistants</h3><p>Answers from your own documents and systems, in English, Bahasa Malaysia and Mandarin.</p><span class="num">01</span></li>
+      <li class="reveal"><h3>Automation</h3><p>Invoices and forms read by AI, routine steps done for you, and the result handed over to approve.</p><span class="num">02</span></li>
+      <li class="reveal"><h3>Custom Software</h3><p>Workflows, portals, and booking and ordering apps built around the way your company works.</p><span class="num">03</span></li>
+      <li class="reveal"><h3>Mobile Apps</h3><p>For your staff in the field or your customers in their pocket, on iOS and Android.</p><span class="num">04</span></li>
+      <li class="reveal"><h3>Connected Systems</h3><p>Accounting, CRM and inventory talking to each other, with dashboards that stay up to date.</p><span class="num">05</span></li>
+      <li class="reveal"><h3>Cloud &amp; Security</h3><p>Cloud moves, day to day care, AI governance and practical, proportionate security.</p><span class="num">06</span></li>
+    </ul>
+    <details class="all reveal">
+      <summary>See all 18 services</summary>
+      <div class="all-grid">
+        <div>
+          <h4>AI &amp; Business Solutions</h4>
+          <ol>
+            <li><span>01</span>AI Assistants for Staff and Customers</li>
+            <li><span>02</span>AI Inside the Apps You Already Use</li>
+            <li><span>03</span>Reading Documents Automatically</li>
+            <li><span>04</span>Automating Routine Work</li>
+            <li><span>05</span>Insights from Your Data</li>
+            <li><span>06</span>AI Platforms and Infrastructure</li>
+            <li><span>07</span>Custom Business Workflows</li>
+            <li><span>08</span>Public Facing Apps and Portals</li>
+            <li><span>09</span>Mobile Apps</li>
+            <li><span>10</span>Connecting Your Systems</li>
+            <li><span>11</span>Dashboards and Reporting</li>
+            <li><span>12</span>Modernising Older Applications</li>
+          </ol>
+        </div>
+        <div>
+          <h4>Consulting</h4>
+          <ol>
+            <li><span>13</span>Cloud Migration Strategy and Modernisation</li>
+            <li><span>14</span>IT Managed Services</li>
+            <li><span>15</span>AI Governance and Advisory</li>
+            <li><span>16</span>IT Service and Operations Management</li>
+            <li><span>17</span>Cloud Operating Models</li>
+            <li><span>18</span>Cybersecurity</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="sec" id="team" data-theme="light">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div>
+        <h2>Meet the <em>Team</em></h2>
+        <p class="sub">A handpicked team of consultants and engineers, two of them formerly with Accenture. Our leaders are in the room on every project.</p>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="#talk">Talk to us <span class="chev" aria-hidden="true">›</span></a>
+    </div>
+    <div class="team">
+      <article class="member reveal">
+        <img class="photo" src="../assets/people/calvin.jpg" alt="Calvin, Lead Consultant" width="480" height="600" loading="lazy" decoding="async" style="object-position:50% 30%">
+        <h3>Calvin</h3>
+        <p class="role">Lead Consultant</p>
+        <p class="bio">Cloud and technology consulting leader with senior roles across Malaysia and APAC. Specialises in cloud migration, cloud cost control (FinOps), IT service management and IT transformation.</p>
+        <div class="member-more"><span class="prev">Previously <img src="../assets/logos/mono/accenture.png" alt="Accenture" width="474" height="125"></span><a href="https://www.linkedin.com/in/calvinteh/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></div>
+      </article>
+      <article class="member reveal" style="--d:.06s">
+        <img class="photo" src="../assets/people/fae.jpg" alt="Fae Ben, Principal Consultant" width="600" height="900" loading="lazy" decoding="async" style="object-position:50% 20%">
+        <h3>Fae Ben</h3>
+        <p class="role">Principal Consultant</p>
+        <p class="bio">Technology leader with 15 years driving infrastructure transformation, hybrid cloud adoption and large programme delivery across APAC, including financial services and healthcare.</p>
+        <div class="member-more"><span class="prev">Previously <img src="../assets/logos/mono/accenture.png" alt="Accenture" width="474" height="125"></span></div>
+      </article>
+      <article class="member reveal" style="--d:.12s">
+        <img class="photo" src="../assets/people/kai-sing.jpg" alt="Kai Sing, Principal Consultant" width="400" height="400" loading="lazy" decoding="async" style="object-position:50% 35%">
+        <h3>Kai Sing</h3>
+        <p class="role">Principal Consultant</p>
+        <p class="bio">Seasoned manager with a proven track record in IT operations and infrastructure consulting, and deep knowledge of IT service and project management. Has led large projects across several industries and countries.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE START -->
+<section class="sec" id="start" data-theme="light" style="padding-top:0">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div>
+        <h2>How we <em>Start</em></h2>
+        <p class="sub">A question about the cloud, AI or security, or a system that has been bothering you for a while.</p>
+      </div>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><span class="n">01</span><h3>Send a line or two.</h3><p>On WhatsApp or by email, in your own words. What your business does and what’s on your mind is plenty.</p></li>
+      <li class="reveal" style="--d:.08s"><span class="n">02</span><h3>We come back to you personally.</h3><p>During working hours, Monday to Friday. If you would rather talk, tell us the best time to call.</p></li>
+      <li class="reveal" style="--d:.16s"><span class="n">03</span><h3>An honest view, then a plan at your pace.</h3><p>Where technology will help and where it will not, and a plan your business and your people are comfortable with.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- TALK -->
+<section class="sec panel talk on-dark" id="talk" data-theme="dark">
+  <div class="wrap talk-grid">
+    <div class="reveal">
+      <h2>Let’s <em>talk.</em></h2>
+      <p class="sub">Drop us a note in your own words, and we’ll come back to you personally.</p>
+      <ul class="direct">
+        <li><a data-wa="Hi Terra Digital, I have a question: " data-track="wa-direct" href="https://wa.me/60166079908"><i><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.5-4.4A8.4 8.4 0 1 1 20.5 11.6Z"/></svg></i><span><b>+60 16-607 9908</b><small>WhatsApp, the quickest way to reach us</small></span></a></li>
+        <li><a href="mailto:consulting@terra-tech.io" data-track="email-direct"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></i><span><b>consulting@terra-tech.io</b><small>Attach anything you think will help</small></span></a></li>
+        <li><div><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><span><b>B-12-23a, Tower B, The Scott Garden</b><small>Old Klang Road, 58100 Kuala Lumpur</small></span></div></li>
+      </ul>
+    </div>
+    <form class="brief reveal" style="--d:.08s" id="brief" novalidate>
+      <h3>Write us a short brief</h3>
+      <p class="hint">We’ll open WhatsApp or your email app with it ready to send. Nothing is sent until you press send there.</p>
+      <div class="field"><label for="f-who">Your name and company</label><input id="f-who" name="who" autocomplete="organization" placeholder="e.g. Aisyah, Lim Hardware Sdn Bhd"></div>
+      <div class="field" id="mind"><label for="f-what">What’s on your mind?</label><textarea id="f-what" name="what" required aria-describedby="f-what-err" placeholder="e.g. Our orders arrive on WhatsApp and get re-typed into accounting. Can that be automatic?"></textarea><span class="err" id="f-what-err">Tell us a little about what’s on your mind so we can reply well.</span></div>
+      <fieldset class="field"><legend>How soon do you need to decide?</legend>
+        <div class="chips">
+          <label><input type="radio" name="when" value="No rush, just exploring" checked><span>Just exploring</span></label>
+          <label><input type="radio" name="when" value="Within the next three months"><span>Within 3 months</span></label>
+          <label><input type="radio" name="when" value="This month"><span>This month</span></label>
+        </div>
+      </fieldset>
+      <div class="brief-acts">
+        <button class="btn btn-teal" type="submit" data-via="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Z"/></svg>Send on WhatsApp</button>
+        <button class="btn btn-ghost" type="submit" data-via="mail">Send by email</button>
+      </div>
+      <p class="fine">We reply during working hours, Monday to Friday.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer data-theme="light">
+  <div class="wrap foot">
+    <img src="../assets/brand/td-wordmark-light.svg" alt="Terra Digital" width="132" height="29">
+    <span>© 2026 Terra Digital Sdn Bhd · Kuala Lumpur and Selangor</span>
+    <nav aria-label="Legal"><a href="https://terra-tech.io/careers">Careers</a><a href="https://terra-tech.io/privacy">Privacy</a><a href="https://terra-tech.io/terms">Terms</a></nav>
+  </div>
+</footer>
+
+<div class="drag-cursor" aria-hidden="true">HOLD<br>AND DRAG</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const WA = '60166079908';
+  const track = (event, id) => (window.dataLayer = window.dataLayer || []).push({ event, id });
+  const openWA = text => window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+
+  /* --- reveal on scroll, once (first, so the page still shows if anything below throws) --- */
+  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }),
+    { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => rv.observe(el));
+
+  /* --- local time in Kuala Lumpur --- */
+  const clock = document.querySelector('[data-clock]');
+  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit' });
+  const tick = () => clock.textContent = fmt.format(new Date());
+  tick(); setInterval(tick, 20000);
+
+  /* --- header follows the surface beneath it --- */
+  const hdr = document.querySelector('[data-hdr]');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) hdr.dataset.on = e.target.dataset.theme; }),
+    { root: document, rootMargin: '-36px 0px -94% 0px' });   // root: document keeps it right inside a frame
+  document.querySelectorAll('[data-theme]').forEach(s => io.observe(s));
+
+  /* --- menu: a native modal dialog (focus trap and Esc for free) --- */
+  const menu = document.getElementById('menu'), mb = document.querySelector('.menu-btn');
+  mb.addEventListener('click', () => menu.showModal());
+  menu.querySelector('.menu-close').addEventListener('click', () => menu.close());
+  menu.addEventListener('click', e => { if (e.target.closest('nav a')) menu.close(); });
+  menu.addEventListener('close', () => mb.focus());
+
+  /* --- works row: drag with the mouse, release with momentum, settle on a card --- */
+  const row = document.querySelector('[data-track-row]'), cur = document.querySelector('.drag-cursor');
+  const project = v => (v / 1000) * 0.998 / (1 - 0.998);   // Apple's deceleration projection, px/s -> px
+  let drag = null, moved = false;
+  row.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;   // touch and pens use native scrolling
+    drag = { x: e.clientX, left: row.scrollLeft, hist: [[e.clientX, performance.now()]] }; moved = false;
+    row.setPointerCapture(e.pointerId); row.classList.add('dragging'); cur.classList.add('down');
+  });
+  row.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) moved = true;
+    row.scrollLeft = drag.left - dx;
+    drag.hist.push([e.clientX, performance.now()]); if (drag.hist.length > 6) drag.hist.shift();
+  });
+  const release = () => {
+    if (!drag) return;
+    const [a, b] = [drag.hist[0], drag.hist[drag.hist.length - 1]];
+    const v = b[1] > a[1] ? -(b[0] - a[0]) / (b[1] - a[1]) * 1000 : 0;   // scroll velocity, px/s
+    const goal = row.scrollLeft + project(v);
+    const snaps = [...row.children].map(c => c.offsetLeft - row.firstElementChild.offsetLeft);
+    const target = snaps.reduce((best, s) => Math.abs(s - goal) < Math.abs(best - goal) ? s : best, snaps[0]);
+    drag = null; cur.classList.remove('down');
+    row.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
+    setTimeout(() => row.classList.remove('dragging'), reduce ? 0 : 600);   // hand back to scroll-snap once settled
+  };
+  row.addEventListener('pointerup', release); row.addEventListener('pointercancel', release);
+  row.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  // the "hold and drag" circle follows the pointer, eased toward it each frame
+  if (matchMedia('(pointer: fine)').matches && !reduce) {
+    let tx = -200, ty = -200, x = -200, y = -200, raf = 0;
+    const step = () => { x += (tx - x) * .22; y += (ty - y) * .22; cur.style.transform = `translate3d(${x}px,${y}px,0)`; raf = Math.abs(tx - x) + Math.abs(ty - y) > .5 ? requestAnimationFrame(step) : 0; };
+    row.addEventListener('pointerenter', e => { x = tx = e.clientX; y = ty = e.clientY; cur.style.transform = `translate3d(${x}px,${y}px,0)`; cur.classList.add('on'); });
+    row.addEventListener('pointerleave', () => cur.classList.remove('on'));
+    row.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(step); });
+    row.querySelectorAll('a, button').forEach(el => { el.addEventListener('pointerenter', () => cur.classList.remove('on')); el.addEventListener('pointerleave', () => cur.classList.add('on')); });
+  }
+
+  /* --- 3D phones: extrude the titanium body from 14 stacked layers behind the glass --- */
+  document.querySelectorAll('.p3-body').forEach(body => {
+    const front = body.firstElementChild;
+    for (let k = 0; k <= 14; k++) { const l = document.createElement('i'); l.className = 'p3-layer'; l.style.setProperty('--k', k); body.insertBefore(l, front); }
+  });
+  // the phone leans toward the pointer and settles back when it leaves (eased each frame, from where it is now)
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    document.querySelectorAll('[data-tilt]').forEach(ph => {
+      const cs = getComputedStyle(ph), base = { x: parseFloat(cs.getPropertyValue('--rx')) || 0, y: parseFloat(cs.getPropertyValue('--ry')) || 0 };
+      let cur = { ...base }, goal = { ...base }, raf = 0;
+      const step = () => {
+        cur.x += (goal.x - cur.x) * .12; cur.y += (goal.y - cur.y) * .12;
+        ph.style.setProperty('--rx', cur.x.toFixed(2) + 'deg'); ph.style.setProperty('--ry', cur.y.toFixed(2) + 'deg');
+        ph.style.setProperty('--gx', ((cur.y - base.y) * 3).toFixed(1));   // the glare slides as it turns
+        raf = Math.abs(goal.x - cur.x) + Math.abs(goal.y - cur.y) > .02 ? requestAnimationFrame(step) : 0;
+      };
+      const card = ph.closest('.art');
+      card.addEventListener('pointermove', e => {
+        const b = card.getBoundingClientRect(), nx = (e.clientX - b.left) / b.width - .5, ny = (e.clientY - b.top) / b.height - .5;
+        goal = { x: base.x - ny * 14, y: base.y + nx * 18 }; if (!raf) raf = requestAnimationFrame(step);
+      });
+      card.addEventListener('pointerleave', () => { goal = { ...base }; if (!raf) raf = requestAnimationFrame(step); });
+    });
+  }
+
+  /* --- WhatsApp links open in a new tab with an opening line that says where they came from --- */
+  document.querySelectorAll('[data-wa]').forEach(a => { a.href = `https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.wa)}`; a.target = '_blank'; a.rel = 'noopener'; });
+  document.addEventListener('click', e => { const t = e.target.closest('[data-track]'); if (t) track('lead_click', t.dataset.track); });
+
+  /* --- brief: hands off to WhatsApp or email; nothing pretends to send --- */
+  const form = document.getElementById('brief'), mind = document.getElementById('mind');
+  let via = 'wa';
+  form.querySelectorAll('[data-via]').forEach(b => b.addEventListener('click', () => via = b.dataset.via));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const what = form.what.value.trim(), who = form.who.value.trim(), when = form.when.value;
+    mind.classList.toggle('bad', !what);
+    form.what.setAttribute('aria-invalid', !what);
+    if (!what) { form.what.focus(); return; }
+    track('lead_brief', via);
+    const body = `Hi Terra Digital,\n\n${what}\n\nHow soon: ${when}${who ? `\n\n${who}` : ''}`;
+    if (via === 'wa') openWA(body);
+    else location.href = `mailto:consulting@terra-tech.io?subject=${encodeURIComponent('A question for Terra Digital' + (who ? ` from ${who}` : ''))}&body=${encodeURIComponent(body)}`;
+  });
+  form.what.addEventListener('input', () => mind.classList.remove('bad'));
+})();
+</script>
+</body>
+</html>

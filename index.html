@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terra Digital · Landing page mockups</title>
+<link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32">
+<style>
+  :root{--navy:#0B1B3D;--teal-ink:#007A6D;--cream:#F3F0E8;--ink-2:#44506A;--line:rgba(11,27,61,.12)}
+  *{box-sizing:border-box;margin:0}
+  body{font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--navy);background:var(--cream);padding:40px clamp(16px,4vw,56px) 64px}
+  header{display:flex;align-items:center;gap:16px;max-width:1400px;margin:0 auto}
+  header img{width:44px;height:44px}
+  h1{font-size:26px;font-weight:680;letter-spacing:-.015em}
+  .intro{color:var(--ink-2);max-width:1400px;margin:8px auto 0}
+  .mock{max-width:1400px;margin:44px auto 0;padding-top:32px;border-top:1px solid var(--line)}
+  .mock-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+  .mock h2{font-size:21px;font-weight:660;letter-spacing:-.01em}
+  .mock h2 span{color:var(--teal-ink);font-weight:600;margin-right:8px}
+  .mock p{color:var(--ink-2);max-width:62em;margin-top:6px}
+  .open{font-weight:600;color:var(--teal-ink);white-space:nowrap}
+  .open:hover{text-decoration:underline;text-underline-offset:4px}
+  .views{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:start;margin-top:20px}
+  /* each frame is the real page at true size, scaled to fit, so it can be scrolled and clicked */
+  .frame{position:relative;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 24px 48px -28px rgba(11,27,61,.45)}
+  .frame iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
+  .desk{aspect-ratio:1440/900;border-radius:14px}
+  .desk iframe{width:1440px;height:900px}
+  .phone{aspect-ratio:390/844;border-radius:30px}
+  .phone iframe{width:390px;height:844px}
+  .label{display:block;font-size:13px;color:var(--ink-2);margin-top:8px;text-align:center}
+  @media (max-width:860px){.views{grid-template-columns:1fr}.phone{width:min(100%,280px);margin-inline:auto}}
+</style>
+</head>
+<body>
+  <header><img src="assets/brand/favicon-180.png" alt=""><h1>Terra Digital · landing page mockups</h1></header>
+  <p class="intro">Three directions for the new terra-tech.io homepage. Every frame is the live page: scroll and click inside it, or open it full size. Research and reviews are in <a class="open" href="research-terra-landing-page-2026-12-13.md">the research report</a> and <a class="open" href="reviews/mockup-1-reviews.md">the review notes</a>.</p>
+
+  <section class="mock">
+    <div class="mock-head">
+      <h2><span>01</span>Connected</h2>
+      <a class="open" href="mockup-1-connected/" target="_blank">Open full size ↗</a>
+    </div>
+    <p>Dark and product-led. The hero shows a business’s systems being connected (Before → With Terra), with a staff assistant answering in English, Bahasa Malaysia and 中文. Includes every fix from the UI/UX and customer reviews.</p>
+    <div class="views">
+      <div><div class="frame desk"><iframe src="mockup-1-connected/" title="Mockup 1 on a desktop" loading="lazy"></iframe></div><span class="label">Desktop, 1440 × 900</span></div>
+      <div><div class="frame phone"><iframe src="mockup-1-connected/" title="Mockup 1 on a phone" loading="lazy"></iframe></div><span class="label">Phone, 390 × 844</span></div>
+    </div>
+  </section>
+
+
+  <section class="mock">
+    <div class="mock-head">
+      <h2><span>02</span>Terra · Morning</h2>
+      <a class="open" href="mockup-2-terra-morning/" target="_blank">Open full size ↗</a>
+    </div>
+    <p>Warm and grounded. A golden morning over tea terraces, a calm serif headline (“Rooted in your business, here for the long run.”) and clear-glass details: the nav, a leaders badge and an “Ask on WhatsApp” bar. One warm page that ends at dusk over the hills outside Kuala Lumpur. Both landscapes are illustrative images generated for this mockup.</p>
+    <div class="views">
+      <div><div class="frame desk"><iframe src="mockup-2-terra-morning/" title="Mockup 2 on a desktop" loading="lazy"></iframe></div><span class="label">Desktop, 1440 × 900</span></div>
+      <div><div class="frame phone"><iframe src="mockup-2-terra-morning/" title="Mockup 2 on a phone" loading="lazy"></iframe></div><span class="label">Phone, 390 × 844</span></div>
+    </div>
+  </section>
+
+  <section class="mock">
+    <div class="mock-head">
+      <h2><span>03</span>Field journal</h2>
+      <a class="open" href="mockup-3-field-journal/" target="_blank">Open full size ↗</a>
+    </div>
+    <p>Editorial and calm, on warm paper. A large serif headline (“We learn how your business really runs, then make it easier.”) beside a contour map of the land around Kuala Lumpur that draws itself in. Section labels sit in the margin, client work is told as numbered cases with figures, services read like a book’s index, and the contact form is a postcard addressed to the office.</p>
+    <div class="views">
+      <div><div class="frame desk"><iframe src="mockup-3-field-journal/" title="Mockup 3 on a desktop" loading="lazy"></iframe></div><span class="label">Desktop, 1440 × 900</span></div>
+      <div><div class="frame phone"><iframe src="mockup-3-field-journal/" title="Mockup 3 on a phone" loading="lazy"></iframe></div><span class="label">Phone, 390 × 844</span></div>
+    </div>
+  </section>
+
+<script>
+  // scale each true-size page down to its frame
+  const fit = () => document.querySelectorAll('.frame').forEach(f => {
+    const i = f.querySelector('iframe'); i.style.transform = `scale(${f.clientWidth / i.offsetWidth})`;
+  });
+  new ResizeObserver(fit).observe(document.body); fit();
+</script>
+</body>
+</html>
